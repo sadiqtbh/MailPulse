@@ -24,13 +24,25 @@ and resize your inbox — directly inside Chrome. Free for everyone, zero teleme
 
 ## Features
 
+Everything below is in MailPulse 1.0.0 — free for everyone, with zero telemetry:
+
+- **Multi-account auto-detection** — every Gmail account already signed into your Chrome profile, no OAuth setup or extra tabs
+- **Unified or per-account inbox** — read and unread messages synced, with category tabs
+- **Full HTML email reader** — complete formatted messages in a sandboxed view, with quick reply
+- **One-click OTP extraction** — copy 2FA / verification codes in a single click
+- **Drag-to-resize popup & Chrome Side Panel** — resize presets or drag (340–800px), or dock it beside your work
+- **Notifications, sounds & voice alerts** — desktop alerts, optional sound, and optional voice reading sender + subject
+- **Dark mode & local settings** — per-account preferences, polling interval, and appearance, stored locally
+- **mailto: links & right-click menus** — open mail links and compose from anywhere in Chrome
+- **Zero-telemetry local processing** — all parsing, notifications, and preferences run locally in Manifest V3
+
 ### 1. Multi-account auto-detection
-Discovers the Gmail accounts already signed into your Chrome profile — no OAuth setup or extra tabs. Unified or per-account view with category tabs.
+Discovers the Gmail accounts already signed into your Chrome profile — no OAuth setup or extra tabs. Unified or per-account view, syncing both read and unread messages with category tabs.
 
 <img src="store-assets/screenshot-1-inbox.png" alt="Multi-account inbox" />
 
 ### 2. Full HTML email reader
-Open complete formatted messages inside the popup, with quick reply — no need to open a Gmail tab.
+Open complete formatted messages inside the popup — full sandboxed HTML rendering with quick reply, no need to open a Gmail tab.
 
 <img src="store-assets/screenshot-2-reader.png" alt="Full HTML email reader" />
 
@@ -38,19 +50,29 @@ Open complete formatted messages inside the popup, with quick reply — no need 
 Detects 2FA and verification codes in incoming messages so you can copy them in a single click.
 
 ### 4. Drag-to-resize popup & Chrome Side Panel
-Resize the popup in real time (340–800px) or dock MailPulse permanently in Chrome's Side Panel alongside your work.
+Pick a size preset or drag the bottom-right corner to resize the popup in real time (340–800px), or dock MailPulse permanently in Chrome's Side Panel alongside your work.
+
+<img src="store-assets/screenshot-4-resize.png" alt="Drag-to-resize popup" />
 
 <img src="store-assets/screenshot-5-sidepanel.png" alt="Chrome Side Panel" />
 
-### 5. Notifications, sounds & dark mode
-Desktop alerts for new mail, optional sound/voice alerts, and a clean dark mode.
+### 5. Notifications, sounds, voice alerts & dark mode
+Desktop alerts for new mail, optional sound alerts, optional voice alerts that read the sender and subject, and a clean dark mode.
+
+<img src="store-assets/screenshot-7-alerts.png" alt="New mail alerts" />
 
 <img src="store-assets/screenshot-6-darkmode.png" alt="Dark mode" />
 
 ### 6. Settings that stay local
-Per-account preferences, polling, and appearance — all stored locally in your browser.
+Per-account preferences, polling interval, and appearance — all stored locally in your browser.
 
 <img src="store-assets/screenshot-3-settings.png" alt="Settings" />
+
+### 7. mailto: links & right-click menus
+MailPulse can intercept `mailto:` links so they open in MailPulse compose (toggleable in settings), and adds right-click menu actions anywhere in Chrome: **Open MailPulse Side Panel** and **Compose with MailPulse**.
+
+### 8. Zero-telemetry local processing
+Zero telemetry, zero external servers. All parsing, notifications, and preferences run locally in Manifest V3, talking only to Google services (`mail.google.com`, `accounts.google.com`) using the Gmail sessions already signed into your Chrome profile. Nothing is sent to third-party servers.
 
 ## Screenshots
 
