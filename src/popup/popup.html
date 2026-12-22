@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MailPulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="../../assets/icons/icon32.png" alt="MailPulse" class="brand-logo" />
+        <span class="brand-name">MailPulse</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnThemeToggle" class="btn-icon" title="Switch Light / Dark Mode"></button>
+        <button id="btnSync" class="btn-icon" title="Refresh Gmail Accounts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+        <button id="btnSidePanel" class="btn-icon" title="Open in Side Panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+        </button>
+        <button id="btnSettings" class="btn-icon" title="Settings &amp; Resize Options">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Inbox View -->
+    <div id="inboxView" class="view-container">
+      <!-- Account Header + Compose Pill -->
+      <div class="account-hero">
+        <div class="account-picker-wrap">
+          <button id="btnAccountDropdown" class="account-picker-btn" type="button">
+            <div id="activeAccAvatar" class="acc-avatar">M</div>
+            <div class="acc-meta">
+              <div class="acc-email-row">
+                <span id="activeAccEmail">All Accounts</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+              <div id="activeAccStats" class="acc-stats">0 unread • 0 total</div>
+            </div>
+          </button>
+          <div id="accountMenu" class="account-menu hidden"></div>
+        </div>
+
+        <button id="btnCompose" class="btn-compose" title="Compose (c)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+          <span>Compose</span>
+        </button>
+      </div>
+
+      <!-- Category Tabs + Search Toggle -->
+      <div id="categoryTabsBar" class="category-tabs"></div>
+
+      <div class="search-bar">
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" type="text" placeholder="Search mail... (/)" />
+        </div>
+        <button id="btnUnreadFilter" class="filter-chip" title="Unread Only">Unread</button>
+      </div>
+
+      <!-- Workspace (Optional Folder Sidebar + Email List) -->
+      <div class="workspace">
+        <aside id="labelRail" class="label-rail hidden" title="Drag emails here to organize"></aside>
+        <main class="main-pane">
+          <div id="emailListView" class="email-list"></div>
+        </main>
+      </div>
+
+      <!-- Bottom Footer Bar -->
+      <footer class="bottom-bar">
+        <button id="btnOpenMailBottom" class="footer-link" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          <span>Open in Mail</span>
+        </button>
+        <button id="btnMarkAllRead" class="footer-link primary" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Mark all as read</span>
+        </button>
+      </footer>
+    </div>
+
+    <!-- Email Reader View -->
+    <div id="emailDetailView" class="email-detail hidden">
+      <div class="detail-toolbar">
+        <button id="btnBackList" class="btn-back" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span>Back to Inbox</span>
+        </button>
+        <div class="detail-actions">
+          <button id="detailArchive" class="btn-icon" title="Archive (e)"></button>
+          <button id="detailTrash" class="btn-icon danger" title="Delete (#)"></button>
+          <button id="detailUnread" class="btn-icon" title="Mark Unread (m)"></button>
+          <button id="detailOpenGmail" class="btn-icon" title="Open in Gmail"></button>
+        </div>
+      </div>
+
+      <div id="detailContent" class="detail-content"></div>
+
+      <div class="detail-footer">
+        <button id="btnReplyEmail" class="btn-pill-outline" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>
+          <span>Reply</span>
+        </button>
+        <button id="btnForwardEmail" class="btn-pill-outline" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 17 20 12 15 7"/><path d="M4 18v-2a4 4 0 0 1 4-4h12"/></svg>
+          <span>Forward</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Compose Modal -->
+    <div id="composeModal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <span>New Message</span>
+          <button id="btnCloseCompose" class="btn-icon">✕</button>
+        </div>
+        <div class="modal-body">
+          <label class="field-label">From Account</label>
+          <select id="composeFrom" class="input"></select>
+          <label class="field-label">To</label>
+          <input id="composeTo" type="email" class="input" placeholder="recipient@example.com" />
+          <label class="field-label">Subject</label>
+          <input id="composeSubject" type="text" class="input" placeholder="Subject" />
+          <label class="field-label">Message</label>
+          <textarea id="composeBody" rows="4" class="input" placeholder="Write your message..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button id="btnCancelCompose" class="btn btn-ghost btn-sm">Cancel</button>
+          <button id="btnSendCompose" class="btn btn-primary btn-sm">Open in Gmail Compose</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Drag-to-Resize Handle & Live Dimension Pill -->
+    <div id="resizeSizePill" class="resize-pill hidden">460 × 540</div>
+    <div id="resizeHandle" class="resize-handle" title="Drag to resize">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M14 10v4h-4v-1.5h2.5V10H14zm-5.5 4H6v-1.5h2.5V14zM14 6v2.5h-1.5V6H14z"/></svg>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
