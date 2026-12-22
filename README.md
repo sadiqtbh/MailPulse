@@ -79,14 +79,15 @@ in Manifest V3. Nothing is sent to third-party servers.
 
 Full policy: [mailpulse.sadiqtbh.dev/privacy.html](https://mailpulse.sadiqtbh.dev/privacy.html)
 
-## Developer
-
-**Yeasin Arafat Sadiq** — software developer building fast, free tools for everyone.
-
-- Website: [sadiqtbh.dev](https://sadiqtbh.dev)
-- MailPulse: [mailpulse.sadiqtbh.dev](https://mailpulse.sadiqtbh.dev)
-- Support: [mailpulse@sadiqtbh.dev](mailto:mailpulse@sadiqtbh.dev)
-
 ## License
 
 [MIT](LICENSE) © Yeasin Arafat Sadiq
+
+---
+## 👨‍💻 Developer & Attribution
+
+Developed by **Yeasin Arafat Sadiq**  
+🌐 **Official Website**: [https://mailpulse.sadiqtbh.dev](https://mailpulse.sadiqtbh.dev)  
+👨‍💻 **Developer Portfolio**: [https://www.sadiqtbh.dev](https://www.sadiqtbh.dev)  
+🐙 **GitHub Profile**: [@sadiqtbh](https://github.com/sadiqtbh)  
+✉️ **Support**: [mailpulse@sadiqtbh.dev](mailto:mailpulse@sadiqtbh.dev)
