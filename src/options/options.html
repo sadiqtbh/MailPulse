@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MailPulse Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="settings-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="../../assets/icons/icon32.png" alt="MailPulse" class="brand-logo" />
+        <span class="brand-name">MailPulse</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnBackToInbox" class="btn btn-primary btn-sm hidden">← Back to Inbox</button>
+        <span id="saveBanner" class="save-pill">Saved</span>
+      </div>
+    </header>
+
+    <div class="options-layout">
+      <!-- Left Settings Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-title">Settings</div>
+        <nav class="nav-list">
+          <button class="nav-link active" data-tab="general">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>General</span>
+          </button>
+          <button class="nav-link" data-tab="accounts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Accounts</span>
+          </button>
+          <button class="nav-link" data-tab="appearance">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            <span>Appearance</span>
+          </button>
+          <button class="nav-link" data-tab="notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span>Notifications</span>
+          </button>
+          <button class="nav-link" data-tab="shortcuts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+            <span>Shortcuts</span>
+          </button>
+          <button class="nav-link" data-tab="about">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>About</span>
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Main Settings Panels -->
+      <main class="content">
+        <!-- GENERAL TAB -->
+        <section id="tab-general" class="tab-panel">
+          <h2>General</h2>
+          <p class="subtitle">Manage startup behavior, sync frequency, and window resizing.</p>
+
+          <div class="setting-row">
+            <div>
+              <strong>Default view</strong>
+              <p>Choose what to show when opening MailPulse</p>
+            </div>
+            <select id="defaultView" class="input-sm">
+              <option value="inbox">Inbox</option>
+              <option value="unread">Unread only</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Auto refresh</strong>
+              <p>Check for new emails automatically</p>
+            </div>
+            <select id="pollIntervalSec" class="input-sm">
+              <option value="15">15 seconds</option>
+              <option value="30">30 seconds</option>
+              <option value="60">1 minute</option>
+              <option value="300">5 minutes</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Open emails</strong>
+              <p>Open emails inside MailPulse or in a new Gmail tab</p>
+            </div>
+            <select id="openEmailMode" class="input-sm">
+              <option value="inside">Inside MailPulse</option>
+              <option value="tab">In a new tab</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Show unread count</strong>
+              <p>Display total unread emails on the extension icon</p>
+            </div>
+            <input id="showBadgeCount" type="checkbox" class="switch" />
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Show folder sidebar</strong>
+              <p>Display Inbox, Starred, Archive, Trash rail on the left</p>
+            </div>
+            <input id="showFolderSidebar" type="checkbox" class="switch" />
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Auto-extract OTP / 2FA codes</strong>
+              <p>Show a one-click Copy button for verification codes</p>
+            </div>
+            <input id="otpAutoExtract" type="checkbox" class="switch" />
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Intercept mailto: links</strong>
+              <p>Use MailPulse when clicking email links on websites</p>
+            </div>
+            <input id="mailtoIntercept" type="checkbox" class="switch" />
+          </div>
+
+          <div class="subcard">
+            <h3>Window &amp; Resizing Options</h3>
+            <p class="subtitle">Pick a preset size, adjust width and height, or drag the bottom-right corner in the popup.</p>
+            <div class="preset-grid" id="presetGrid"></div>
+            <div class="resize-controls">
+              <div class="slider-group">
+                <label>Width: <strong id="widthVal">460</strong> px</label>
+                <input id="widthRange" type="range" min="340" max="800" step="10" />
+              </div>
+              <div class="slider-group">
+                <label>Height: <strong id="heightVal">540</strong> px</label>
+                <input id="heightRange" type="range" min="360" max="600" step="10" />
+              </div>
+            </div>
+            <div class="setting-row" style="border-top:none;padding-bottom:0">
+              <div>
+                <strong>Enable drag-to-resize handle</strong>
+                <p>Show the corner resize grip inside the popup</p>
+              </div>
+              <input id="enableDragResize" type="checkbox" class="switch" />
+            </div>
+          </div>
+        </section>
+
+        <!-- ACCOUNTS TAB -->
+        <section id="tab-accounts" class="tab-panel hidden">
+          <div class="panel-header-row">
+            <div>
+              <h2>Accounts</h2>
+              <p class="subtitle">Manage your detected Chrome Gmail accounts and inbox preferences.</p>
+            </div>
+            <button id="btnOpenGmailLogin" class="btn btn-primary btn-sm">+ Add account</button>
+          </div>
+
+          <div id="accountsList" class="accounts-list"></div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Unified Inbox</strong>
+              <p>Show emails from all accounts in one inbox</p>
+            </div>
+            <input id="unifiedInbox" type="checkbox" class="switch" />
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Default account for compose</strong>
+              <p>Choose which Gmail account sends new messages by default</p>
+            </div>
+            <select id="defaultComposeAccount" class="input-sm"></select>
+          </div>
+
+          <div style="margin-top:12px">
+            <button id="btnRefreshAccounts" class="btn btn-sm">Refresh Detected Accounts</button>
+          </div>
+        </section>
+
+        <!-- APPEARANCE TAB -->
+        <section id="tab-appearance" class="tab-panel hidden">
+          <h2>Appearance</h2>
+          <p class="subtitle">Customize the look and feel of MailPulse.</p>
+
+          <div class="appearance-split">
+            <div class="appearance-controls">
+              <div class="field-block">
+                <label class="block-label">Theme</label>
+                <div class="segmented-grid" id="themeGrid"></div>
+              </div>
+
+              <div class="field-block">
+                <label class="block-label">Accent color</label>
+                <div class="swatch-row" id="accentGrid"></div>
+              </div>
+
+              <div class="field-block">
+                <label class="block-label">Background</label>
+                <div class="segmented-grid" id="bgStyleGrid"></div>
+              </div>
+
+              <div class="field-block">
+                <label class="block-label">Density</label>
+                <div class="segmented-grid" id="densityGrid"></div>
+              </div>
+
+              <div class="setting-row">
+                <div><strong>Show sender avatar</strong></div>
+                <input id="showAvatars" type="checkbox" class="switch" />
+              </div>
+              <div class="setting-row">
+                <div><strong>Show message preview</strong></div>
+                <input id="showPreview" type="checkbox" class="switch" />
+              </div>
+              <div class="setting-row">
+                <div><strong>Group by category (Primary, Promotions, Social)</strong></div>
+                <input id="groupByCategory" type="checkbox" class="switch" />
+              </div>
+            </div>
+
+            <!-- Live Preview Card -->
+            <div class="live-preview-wrap">
+              <div class="block-label">Live preview</div>
+              <div id="livePreviewCard" class="live-preview-card">
+                <div class="lp-header">
+                  <img src="../../assets/icons/icon16.png" alt="" />
+                  <span>MailPulse</span>
+                </div>
+                <div class="lp-compose" id="lpComposeBtn">Compose</div>
+                <div class="lp-tabs">
+                  <span class="lp-tab active">Inbox</span>
+                  <span class="lp-tab">Primary</span>
+                  <span class="lp-tab">Social</span>
+                </div>
+                <div class="lp-row unread">
+                  <span class="lp-dot"></span>
+                  <span class="lp-av">G</span>
+                  <div class="lp-lines">
+                    <div class="lp-line bold"></div>
+                    <div class="lp-line"></div>
+                  </div>
+                </div>
+                <div class="lp-row">
+                  <span class="lp-dot hollow"></span>
+                  <span class="lp-av alt">S</span>
+                  <div class="lp-lines">
+                    <div class="lp-line bold"></div>
+                    <div class="lp-line"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- NOTIFICATIONS TAB -->
+        <section id="tab-notifications" class="tab-panel hidden">
+          <h2>Notifications</h2>
+          <p class="subtitle">Get notified when new emails arrive in your Gmail accounts.</p>
+
+          <div class="setting-row">
+            <div>
+              <strong>Desktop notifications</strong>
+              <p>Show rich alerts with Mark as Read &amp; Archive actions</p>
+            </div>
+            <input id="desktopNotifications" type="checkbox" class="switch" />
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Notification sound</strong>
+              <p>Play a chime on new emails</p>
+            </div>
+            <div class="inline-controls">
+              <select id="soundPreset" class="input-sm"></select>
+              <button id="btnTestSound" class="btn btn-sm">Test</button>
+              <input id="soundEnabled" type="checkbox" class="switch" />
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Voice notifications (Text-to-Speech)</strong>
+              <p>Read sender and subject out loud</p>
+            </div>
+            <div class="inline-controls">
+              <button id="btnTestVoice" class="btn btn-sm">Test</button>
+              <input id="ttsEnabled" type="checkbox" class="switch" />
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Do Not Disturb quiet hours</strong>
+              <p>Silence alerts during scheduled hours</p>
+            </div>
+            <div class="inline-controls">
+              <input id="dndStart" type="time" class="input-sm" />
+              <span>to</span>
+              <input id="dndEnd" type="time" class="input-sm" />
+              <input id="dndEnabled" type="checkbox" class="switch" />
+            </div>
+          </div>
+        </section>
+
+        <!-- SHORTCUTS TAB -->
+        <section id="tab-shortcuts" class="tab-panel hidden">
+          <h2>Shortcuts</h2>
+          <p class="subtitle">Navigate your inbox faster with keyboard shortcuts.</p>
+          <div class="shortcuts-table">
+            <div><kbd>c</kbd></div><div>Compose a new message</div>
+            <div><kbd>/</kbd></div><div>Search emails</div>
+            <div><kbd>Esc</kbd></div><div>Close reader or modal</div>
+            <div><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd></div><div>Open MailPulse popup</div>
+          </div>
+        </section>
+
+        <!-- ABOUT TAB -->
+        <section id="tab-about" class="tab-panel hidden">
+          <h2>About MailPulse</h2>
+          <p class="subtitle">Version 1.0.0 — Lightweight multi-account Gmail inbox, reader, and notifier.</p>
+          <div class="subcard">
+            <div class="setting-row" style="padding-top:0">
+              <div><strong>Developer</strong></div>
+              <span>Yeasin Arafat Sadiq</span>
+            </div>
+            <div class="setting-row">
+              <div><strong>Website</strong></div>
+              <a href="https://mailpulse.sadiqtbh.dev" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;font-weight:600">mailpulse.sadiqtbh.dev</a>
+            </div>
+            <div class="setting-row">
+              <div><strong>Support</strong></div>
+              <a href="mailto:mailpulse@sadiqtbh.dev" style="color:var(--accent);text-decoration:none;font-weight:600">mailpulse@sadiqtbh.dev</a>
+            </div>
+            <div class="setting-row">
+              <div><strong>Version</strong></div>
+              <span>1.0.0 (Manifest V3)</span>
+            </div>
+            <div class="setting-row" style="border-bottom:none;padding-bottom:0">
+              <div>
+                <strong>Privacy &amp; Data</strong>
+                <p>MailPulse reads and displays your Gmail sessions locally inside your browser. No email content is ever sent to external tracking servers.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
