@@ -14,7 +14,7 @@ and resize your inbox — directly inside Chrome. Free for everyone, zero teleme
 [![Chrome Extension](https://img.shields.io/badge/Chrome-Manifest%20V3-orange)](https://mailpulse.sadiqtbh.dev)
 [![Free](https://img.shields.io/badge/price-free-brightgreen)](https://mailpulse.sadiqtbh.dev)
 
-[Website](https://mailpulse.sadiqtbh.dev) · [Features](#features) · [Screenshots](#screenshots) · [Install](#install) · [Privacy](#privacy) · [Developer](#developer)
+[Chrome Web Store](https://chromewebstore.google.com/detail/ajpmknjlohngmhfioacefcepneocbahp) · [Website](https://mailpulse.sadiqtbh.dev) · [Features](#features) · [Screenshots](#screenshots) · [Install](#install) · [Privacy](#privacy) · [Developer](#developer)
 
 <img src="store-assets/screenshot-1-inbox.png" alt="MailPulse multi-account inbox" />
 
@@ -88,7 +88,7 @@ Zero telemetry, zero external servers. All parsing, notifications, and preferenc
 
 | Method | Link |
 |---|---|
-| Chrome Web Store | [Get MailPulse](https://mailpulse.sadiqtbh.dev) |
+| Chrome Web Store | <a href="https://chromewebstore.google.com/detail/ajpmknjlohngmhfioacefcepneocbahp"><img src="https://developer.chrome.com/static/docs/webstore/branding/image/iNEddTyWiMfLSwFD6qGq.png" alt="Available in the Chrome Web Store" width="206" height="58"></a> [Add MailPulse to Chrome](https://chromewebstore.google.com/detail/ajpmknjlohngmhfioacefcepneocbahp) |
 | Website | [mailpulse.sadiqtbh.dev](https://mailpulse.sadiqtbh.dev) |
 | From source | Clone this repo → `chrome://extensions` → Developer mode → **Load unpacked** → select the repo folder |
 
