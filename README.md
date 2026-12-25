@@ -2,7 +2,7 @@
 
 <img src="assets/icons/icon128.png" width="112" alt="MailPulse icon" />
 
-# MailPulse — Smart Gmail Notifier
+# [Open Source] MailPulse — Smart Gmail Notifier
 
 **Gmail, without the tab clutter.**
 
